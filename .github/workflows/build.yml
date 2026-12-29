@@ -7,6 +7,7 @@ jobs:
   build:
     strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest] } }
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -14,6 +15,30 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run dist
+      - name: Record a set with the built AppImage
+        if: runner.os == 'Linux'
+        run: |
+          chmod +x dist/*.AppImage
+          APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a node scripts/smoke.mjs dist/*.AppImage --no-sandbox
+      - name: Install with Setup and record a set with the installed app
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $setup = (Get-Item dist/*Setup*.exe).FullName
+          Start-Process $setup -ArgumentList '/S', '/currentuser' -Wait
+          $exe = "$env:LOCALAPPDATA\Programs\Anomalody\Anomalody.exe"
+          if (!(Test-Path $exe)) { $exe = (Get-ChildItem "$env:LOCALAPPDATA\Programs", $env:ProgramFiles -Recurse -Filter Anomalody.exe -ErrorAction SilentlyContinue | Select-Object -First 1).FullName }
+          if (!$exe) { throw 'Setup did not install the app' }
+          Write-Host "Installed at $exe"
+          node scripts/smoke.mjs $exe
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Record a set with the portable Windows app
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Expand-Archive (Get-Item dist/*windows*.zip).FullName portable
+          node scripts/smoke.mjs (Resolve-Path portable/Anomalody.exe).Path
+          if ($LASTEXITCODE) { exit 1 }
       - uses: actions/upload-artifact@v4
         with:
           name: Anomalody-${{ runner.os }}
@@ -21,3 +46,17 @@ jobs:
             dist/*.AppImage
             dist/*.exe
             dist/*.zip
+  # A version tag collects the builds into a draft release, for a person to look over and publish.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: files, merge-multiple: true }
+      - run: |
+          cd files
+          sha256sum * > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" * --repo "$GITHUB_REPOSITORY" --draft --title "Anomalody ${GITHUB_REF_NAME#v}"
+        env: { GH_TOKEN: '${{ github.token }}' }

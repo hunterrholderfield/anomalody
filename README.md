@@ -13,7 +13,7 @@ of the energy on a strip chart. Anomalody writes and records one continuous set 
 
 ## Install
 
-Download a build from Releases.
+Download a build from [Releases](https://github.com/hunterrholderfield/anomalody/releases/latest).
 
 - **Windows:** run `Anomalody-Setup-x.y.z.exe`, or unzip the portable version. The builds are not code signed yet, so SmartScreen may ask you to confirm.
 - **Linux:** `chmod +x Anomalody-*.AppImage` and run it. If your system has no FUSE, add `--appimage-extract-and-run`.
