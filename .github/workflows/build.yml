@@ -46,7 +46,7 @@ jobs:
             dist/*.AppImage
             dist/*.exe
             dist/*.zip
-  # A version tag collects the builds into a draft release, for a person to look over and publish.
+  # A version tag adds the tested builds to its release. With no release yet, it drafts one for a person to publish.
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
@@ -58,5 +58,7 @@ jobs:
       - run: |
           cd files
           sha256sum * > SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" * --repo "$GITHUB_REPOSITORY" --draft --title "Anomalody ${GITHUB_REF_NAME#v}"
+          export GH_REPO="$GITHUB_REPOSITORY"
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --draft --title "Anomalody ${GITHUB_REF_NAME#v}"
+          gh release upload "$GITHUB_REF_NAME" * --clobber
         env: { GH_TOKEN: '${{ github.token }}' }
