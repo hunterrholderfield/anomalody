@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anomalody</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 id="wordmark"></h1>
+  <nav>
+    <button id="composerBtn" class="quiet" aria-haspopup="dialog">Composer: <b id="composerName">House band</b></button>
+    <button id="libraryBtn" class="quiet" aria-haspopup="dialog">Recordings <b id="count"></b></button>
+  </nav>
+</header>
+
+<main>
+  <section id="paper" aria-label="Chart">
+    <div id="heading"><h2 id="title"></h2><p id="concept"></p></div>
+    <div id="chart">
+      <canvas id="ink"></canvas>
+      <div id="handles"></div>
+      <div id="flags"></div>
+    </div>
+    <div id="transport" hidden>
+      <button id="play" class="round" aria-label="Play"></button>
+      <span id="clock">0:00</span>
+      <span id="now"></span>
+      <span class="gap"></span>
+      <button id="reveal" class="quiet">Show file</button>
+      <button id="again" class="quiet">Make another</button>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+  </section>
+
+  <form id="desk">
+    <fieldset id="length">
+      <legend>Length</legend>
+      <label class="big"><input id="minutes" type="number" min="1" max="180" step="1" value="10" aria-label="Length in minutes"><span id="unit">minutes</span></label>
+      <div class="picks" id="lengths"></div>
+      <label class="line">Pace <output id="bpm"></output><input id="pace" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+      <div class="ends"><span>Slow</span><span>Fast</span></div>
+    </fieldset>
+    <fieldset id="genre">
+      <legend>Genre <small>pick one, or two to cross them</small></legend>
+      <div id="genres"></div>
+    </fieldset>
+    <fieldset id="mood">
+      <legend>Vibe <small>up to three</small></legend>
+      <div id="vibes"></div>
+      <label class="line">Anomaly <output id="anomalyWord"></output><input id="anomaly" type="range" min="0" max="1" step="0.01" value="0.25"></label>
+      <canvas id="wobble" height="34" aria-hidden="true"></canvas>
+    </fieldset>
+    <div id="go">
+      <input id="words" type="text" maxlength="600" aria-label="Describe it in your own words">
+      <label id="vocalsWrap" class="tick" hidden><input id="vocals" type="checkbox"> Sung vocals</label>
+      <button id="make" type="submit">Record it</button>
+    </div>
+  </form>
+  <p id="alert" role="alert" hidden></p>
+</main>
+
+<footer>
+  <span>Free and open source. Created, maintained and powered by <a href="#" id="maker"></a></span>
+  <span id="version"></span>
+</footer>
+
+<dialog id="composer" aria-labelledby="ct">
+  <form method="dialog"><h3 id="ct">Who writes the music?</h3><button class="quiet" aria-label="Close">Done</button></form>
+  <div id="brains"></div>
+  <h3>Who performs it?</h3>
+  <div id="engines"></div>
+  <h3>Save as</h3>
+  <div class="row"><label class="tick"><input type="radio" name="format" value="mp3"> MP3, 256 kbps</label><label class="tick"><input type="radio" name="format" value="wav"> WAV, uncompressed</label></div>
+  <div class="row"><span id="folder"></span><button id="folderBtn" class="quiet" type="button">Change folder</button></div>
+</dialog>
+
+<dialog id="library" aria-labelledby="lt">
+  <form method="dialog"><h3 id="lt">Recordings</h3><button class="quiet">Done</button></form>
+  <div id="reels"></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

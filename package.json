@@ -1,0 +1,94 @@
+{
+  "name": "anomalody",
+  "productName": "Anomalody",
+  "version": "0.1.0",
+  "description": "Open source AI music studio. Pick a length, a genre and a pace, then draw the shape of the night.",
+  "author": {
+    "name": "Anomalizing LLC",
+    "url": "https://anomaliz.ing"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "src/main/main.js",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "openai": "^7.82.1",
+    "spessasynth_core": "^4.4.16",
+    "wasm-media-encoders": "^0.7.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/anybody": "^6.0.1",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "homepage": "https://anomaliz.ing",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "electron .",
+    "make": "node src/cli.js",
+    "test": "node --test test/*.test.js",
+    "calibrate": "node scripts/calibrate.mjs",
+    "icon": "electron scripts/icon.mjs",
+    "dist": "electron-builder --publish never",
+    "dist:linux": "electron-builder --linux --publish never",
+    "dist:win": "electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "ing.anomaliz.anomalody",
+    "productName": "Anomalody",
+    "copyright": "Copyright 2026 Anomalizing LLC",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "LICENSE",
+      "NOTICE",
+      "!**/node_modules/**/*.map",
+      "!**/node_modules/**/*.d.{ts,mts,cts}",
+      "!**/node_modules/{openai,@anthropic-ai/sdk}/src/**"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/sound",
+        "to": "sound"
+      },
+      {
+        "from": "THIRD_PARTY.md",
+        "to": "THIRD_PARTY.md"
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "AudioVideo",
+      "icon": "build/icon.png",
+      "synopsis": "Open source AI music studio",
+      "artifactName": "${productName}-${version}-linux-${arch}.${ext}"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "${productName}-${version}-windows-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "publish": null,
+    "electronLanguages": [
+      "en-US"
+    ]
+  }
+}
