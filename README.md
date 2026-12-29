@@ -41,8 +41,9 @@ data retention on the API; you can choose another model in Composer settings.
 
 The built-in studio is instrumental. For generated audio with sung vocals, run
 [acestep.cpp](https://github.com/ServeurpersoCom/acestep.cpp) with the ACE-Step 1.5 models, start its
-`ace-server`, and choose **Neural engine** under Composer. A graphics card is strongly recommended. So far this
-path has been tested against a stand-in that follows the published API, not against a live server.
+`ace-server`, and choose **Neural engine** under Composer. The models are 3 to 8 GB depending on which you pick.
+A graphics card is strongly recommended: with the smallest models on four processor cores and no graphics card,
+one minute of music took five minutes.
 
 ## Run from source
 

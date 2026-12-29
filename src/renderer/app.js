@@ -155,7 +155,7 @@ function keyBox(who) {
 function neuralBox() {
   const url = el('input', { value: settings.neuralUrl, spellcheck: false, onchange: () => api.settings({ neuralUrl: url.value }).then((s) => { apply(s); check(); }) }), state = el('p');
   const check = async () => { state.className = ''; state.textContent = 'Checking...'; const p = await api.probe(); state.className = p.ok ? 'good' : 'bad'; state.textContent = p.ok ? `Connected. Using ${p.model}.` : p.reason; };
-  check(); return el('div', { className: 'more' }, el('label', {}, 'Address of your ace-server', url), state, el('p', {}, 'It is a separate free download with its own models, about 8 GB. ', link('neural', 'How to set it up')), el('button', { type: 'button', className: 'quiet', textContent: 'Check again', onclick: check }));
+  check(); return el('div', { className: 'more' }, el('label', {}, 'Address of your ace-server', url), state, el('p', {}, 'It is a separate free download with its own models, 3 to 8 GB. ', link('neural', 'How to set it up')), el('button', { type: 'button', className: 'quiet', textContent: 'Check again', onclick: check }));
 }
 function drawSettings() {
   $('brains').replaceChildren(...Object.entries(BRAINS).map(([id, t]) => { const [who, how] = id.split('-'); return choice('brain', id, t, settings.brain === id, how === 'plan' ? planBox(who === 'claude' ? 'claude' : 'codex') : how === 'key' ? keyBox(who) : null, () => change({ brain: id })); }));
